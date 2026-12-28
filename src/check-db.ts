@@ -1,8 +1,8 @@
 import { sql } from 'drizzle-orm';
-import { index, pool } from './db/index.js';
+import { db, pool } from './db/index.js';
 
 try {
-  const result = await index.execute<{ version: string }>(sql`SELECT version()`);
+  const result = await db.execute<{ version: string }>(sql`SELECT version()`);
   const version = result.rows[0]?.version;
 
   if (!version) {

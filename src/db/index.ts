@@ -1,10 +1,11 @@
 import { config } from 'dotenv';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
+import * as schema from './schema/index.js'
 
-config({ path: ['.env.local', '.env'], quiet: true });
+config({ path: ['.env', '.env'], quiet: true });
 
 export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 pool.on('error', (error) => console.error('Postgres pool error:', error.message));
 
-export const index = drizzle(pool);
+export const db = drizzle(pool, {schema});
